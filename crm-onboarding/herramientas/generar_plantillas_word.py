@@ -347,8 +347,8 @@ def anexo_encargado(doc):
     clausula(doc, '1. Objeto, duración, naturaleza y finalidad (art. 28.3 RGPD)',
              'El Despacho tratará por cuenta del Cliente los datos personales necesarios para prestar los '
              'servicios de la cláusula 1 del contrato, durante su vigencia. Tratamientos: recogida, registro, '
-             'conservación, consulta, elaboración, comunicación a las administraciones por cuenta del Cliente y '
-             'supresión.')
+             'conservación, consulta, elaboración (también con herramientas de inteligencia artificial, en los '
+             'términos del apartado 5), comunicación a las administraciones por cuenta del Cliente y supresión.')
     linea(doc, 'Servicios que implican tratamiento por cuenta del Cliente: ',
           ('cc', 'TratamientosEncargo', '[p. ej. nóminas y seguros sociales; contabilidad; modelos tributarios]'), '.')
     linea(doc, 'Categorías de interesados: ',
@@ -393,6 +393,10 @@ def anexo_encargado(doc):
         t.rows[0].cells[i].paragraphs[0].add_run(cab).bold = True
     for fila in (('Microsoft Ireland Operations Ltd.', 'Microsoft 365 (correo, SharePoint, OneDrive, Forms)',
                   'UE (EU Data Boundary); accesos desde EE. UU. bajo Decisión (UE) 2023/1795 y cláusulas tipo'),
+                 ('Microsoft Ireland Operations Ltd.', 'Microsoft 365 Copilot y Copilot Chat (IA generativa con los '
+                  'modelos que Microsoft ofrezca en el servicio)',
+                  'UE (EU Data Boundary) para los modelos de Microsoft. Los modelos de otros proveedores que Microsoft '
+                  'integre (p. ej. Anthropic) pueden quedar fuera: solo se activan si constan en el apartado 5'),
                  ('[Proveedor del programa de gestión, p. ej. CEGID]', '[Contabilidad, nóminas, impuestos]', '[ ]'),
                  ('[Otros]', '[ ]', '[ ]')):
         c = t.add_row().cells
@@ -413,11 +417,49 @@ def anexo_encargado(doc):
              '• Formación anual del personal y compromiso escrito de confidencialidad.',
              '• Registro de las violaciones de seguridad y procedimiento de notificación.')
 
-    clausula(doc, '5. Obligaciones del Cliente',
+    clausula(doc, '5. Uso de herramientas de inteligencia artificial',
+             'El Despacho utiliza sistemas de inteligencia artificial generativa integrados en Microsoft 365 '
+             '(Microsoft 365 Copilot) para tareas de apoyo: resumir y clasificar documentación, extraer datos de '
+             'facturas, nóminas y notificaciones, y preparar borradores de escritos, informes y correos. Para estas '
+             'tareas el Despacho actúa como responsable del despliegue de esos sistemas (art. 3.4 del Reglamento '
+             '(UE) 2024/1689, de Inteligencia Artificial) y, respecto de los datos del Cliente, como encargado del '
+             'tratamiento, por lo que solo los usa dentro de las instrucciones de este anexo (art. 28.3.a RGPD).')
+    linea(doc, 'Instrucción del Cliente: ',
+          ('lista', 'AutorizaIA', [
+              ('El Cliente autoriza el uso de inteligencia artificial en los términos de este apartado.', 'si'),
+              ('El Cliente autoriza el uso de inteligencia artificial solo con datos previamente anonimizados o '
+               'seudonimizados.', 'anonimizados'),
+              ('El Cliente no autoriza el uso de inteligencia artificial con sus datos.', 'no')]))
+    doc.add_paragraph('Cuando el uso esté autorizado, el Despacho se obliga a:')
+    for t in (
+        'a) Revisión humana: todo resultado generado por IA será revisado por un profesional del Despacho antes de '
+        'usarse, presentarse ante una administración o enviarse al Cliente. La IA no tomará decisiones que '
+        'produzcan efectos jurídicos sobre los interesados o les afecten significativamente (art. 22 RGPD).',
+        'b) Usos excluidos: no se usará la IA para seleccionar, evaluar, promocionar o despedir a trabajadores '
+        'del Cliente ni para asignarles tareas en función de su comportamiento o rasgos personales, usos que el '
+        'Reglamento de IA califica como de alto riesgo (art. 6.2 y anexo III, punto 4). Tampoco con categorías '
+        'especiales de datos (art. 9 RGPD), como partes de baja o informes médicos, salvo autorización expresa '
+        'y escrita del Cliente.',
+        'c) Sin entrenamiento: los datos del Cliente no se usarán para entrenar ni mejorar modelos de IA. Solo se '
+        'usarán servicios cuyas condiciones contractuales lo garanticen y que traten los datos como encargado '
+        'del Despacho.',
+        'd) Mismo entorno y permisos: la IA solo accede a la información a la que ya tiene acceso el profesional que '
+        'la usa en Microsoft 365, con los mismos permisos por área y expediente. No se copiarán datos del Cliente '
+        'en herramientas de IA de uso personal o gratuitas ni en cuentas no corporativas.',
+        'e) Ubicación de los datos: solo se activarán modelos que traten los datos dentro de la Unión Europea (EU '
+        'Data Boundary de Microsoft). Usar modelos que traten datos fuera de la UE requerirá informar antes al '
+        'Cliente conforme al apartado 3 y contar con garantías de los arts. 44 a 46 RGPD.',
+        'f) Registro y formación: el Despacho mantendrá un registro de las herramientas de IA autorizadas y de sus '
+        'usos, formará a su personal en su uso responsable y valorará la necesidad de una evaluación de impacto '
+        '(art. 35 RGPD) antes de cada nuevo uso que pueda entrañar un alto riesgo.',
+    ):
+        doc.add_paragraph(t)
+
+    clausula(doc, '6. Obligaciones del Cliente',
              'El Cliente garantiza que los datos que entrega al Despacho se han obtenido lícitamente y que ha '
              'informado a los interesados (arts. 13 y 14 RGPD). Supervisará el tratamiento y entregará las '
              'instrucciones por escrito.')
-    clausula(doc, '6. Responsabilidad',
+    clausula(doc, '7. Responsabilidad',
              'Si el Despacho determina por su cuenta los fines y medios de un tratamiento, será considerado '
              'responsable de ese tratamiento (art. 28.10 RGPD).')
     doc.add_paragraph('Firmado junto con el contrato principal.')

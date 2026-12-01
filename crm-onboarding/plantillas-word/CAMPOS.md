@@ -51,6 +51,7 @@ Cada control tiene **título y etiqueta iguales**. Power Automate los muestra po
 | `ClausulaFuero` | Lista | **Con consumidores, siempre «domicilio del Cliente»** (art. 54.2 LEC). |
 | `TratamientosEncargo`, `CategoriasInteresados`, `TiposDatos` | Texto | Anexo I, art. 28.3 RGPD. |
 | `CategoriasEspeciales` | Lista | Sí (laboral: bajas, cuotas sindicales) / No. Art. 9 RGPD. |
+| `AutorizaIA` | Lista | Anexo I, apartado 5: autoriza IA / solo con datos anonimizados o seudonimizados / no autoriza. Es la instrucción documentada del Cliente (art. 28.3.a RGPD). Guárdela también en la ficha del cliente. |
 
 ## Base legal de la hoja de encargo (comprobada en el BOE consolidado el 01/12/2026)
 
@@ -67,5 +68,9 @@ Cada control tiene **título y etiqueta iguales**. Power Automate los muestra po
 | Anexo I: contenido mínimo del contrato de encargado | Art. 28.2, 28.3 (letras a a h), 28.4 y 28.10 RGPD |
 | Notificación de brechas del encargado al responsable | Art. 33.2 RGPD («sin dilación indebida»; el plazo de 48 h es pacto contractual) |
 | Bloqueo de los datos al terminar | Art. 32 LOPDGDD |
+| Anexo I, apdo. 5 (IA): el Despacho como responsable del despliegue | Art. 3.4 Reglamento (UE) 2024/1689 (RIA), versión consolidada de 27/07/2026 |
+| IA: revisión humana y sin decisiones automatizadas | Art. 22 RGPD |
+| IA: exclusión de usos de alto riesgo en el ámbito laboral | Art. 6.2 y anexo III, punto 4, RIA; obligaciones aplicables desde el 02/12/2027 (art. 113.c.i RIA) |
+| IA: datos fuera de la UE y evaluación de impacto | Arts. 44 a 46 y 35 RGPD |
 
 **Pendiente de revisión por el despacho:** si alguna persona del despacho actúa como abogado, el encargo queda además sujeto al Estatuto General de la Abogacía y al secreto profesional del art. 542.3 LOPJ, y conviene adaptar la cláusula 8.
