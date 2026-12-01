@@ -395,9 +395,13 @@ def anexo_encargado(doc):
                   'UE (EU Data Boundary); accesos desde EE. UU. bajo Decisión (UE) 2023/1795 y cláusulas tipo'),
                  ('Microsoft Ireland Operations Ltd.', 'Microsoft 365 Copilot y Copilot Chat (IA generativa con los '
                   'modelos que Microsoft ofrezca en el servicio)',
-                  'UE (EU Data Boundary) para los modelos de Microsoft. Los modelos de otros proveedores que Microsoft '
-                  'integre (p. ej. Anthropic) pueden quedar fuera: solo se activan si constan en el apartado 5'),
-                 ('[Proveedor del programa de gestión, p. ej. CEGID]', '[Contabilidad, nóminas, impuestos]', '[ ]'),
+                  'UE (EU Data Boundary) para los modelos de Microsoft; los de Anthropic integrados en Copilot, '
+                  'según el apartado 5.e'),
+                 ('Anthropic [entidad contratante según sus condiciones comerciales]', 'Claude (asistente de IA '
+                  'generativa en plan profesional o de empresa, y modelos Claude dentro de Microsoft 365 Copilot)',
+                  'Puede tratar datos fuera de la UE (EE. UU.); cláusulas contractuales tipo (art. 46.2.c RGPD) '
+                  'incluidas en su contrato de encargado'),
+                 ('[Entidad titular de Shine]', 'Shine (programa de gestión: contabilidad, nóminas, impuestos)', '[ ]'),
                  ('[Otros]', '[ ]', '[ ]')):
         c = t.add_row().cells
         for i, v in enumerate(fila):
@@ -418,8 +422,8 @@ def anexo_encargado(doc):
              '• Registro de las violaciones de seguridad y procedimiento de notificación.')
 
     clausula(doc, '5. Uso de herramientas de inteligencia artificial',
-             'El Despacho utiliza sistemas de inteligencia artificial generativa integrados en Microsoft 365 '
-             '(Microsoft 365 Copilot) para tareas de apoyo: resumir y clasificar documentación, extraer datos de '
+             'El Despacho utiliza sistemas de inteligencia artificial generativa: Microsoft 365 Copilot y Claude, '
+             'de Anthropic (directamente y a través de Microsoft 365), para tareas de apoyo: resumir y clasificar documentación, extraer datos de '
              'facturas, nóminas y notificaciones, y preparar borradores de escritos, informes y correos. Para estas '
              'tareas el Despacho actúa como responsable del despliegue de esos sistemas (art. 3.4 del Reglamento '
              '(UE) 2024/1689, de Inteligencia Artificial) y, respecto de los datos del Cliente, como encargado del '
@@ -446,9 +450,12 @@ def anexo_encargado(doc):
         'd) Mismo entorno y permisos: la IA solo accede a la información a la que ya tiene acceso el profesional que '
         'la usa en Microsoft 365, con los mismos permisos por área y expediente. No se copiarán datos del Cliente '
         'en herramientas de IA de uso personal o gratuitas ni en cuentas no corporativas.',
-        'e) Ubicación de los datos: solo se activarán modelos que traten los datos dentro de la Unión Europea (EU '
-        'Data Boundary de Microsoft). Usar modelos que traten datos fuera de la UE requerirá informar antes al '
-        'Cliente conforme al apartado 3 y contar con garantías de los arts. 44 a 46 RGPD.',
+        'e) Ubicación de los datos y transferencias: los modelos de Microsoft tratan los datos dentro de la Unión '
+        'Europea (EU Data Boundary). Claude, de Anthropic, puede tratarlos en Estados Unidos; esa transferencia '
+        'se ampara en las cláusulas contractuales tipo de la Comisión Europea incluidas en el contrato de '
+        'encargado de Anthropic (art. 46.2.c RGPD). Si el Cliente ha elegido «solo con datos anonimizados o '
+        'seudonimizados», a Claude solo se le facilitarán datos en esa forma. Cualquier otro proveedor de IA se '
+        'añadirá conforme al apartado 3.',
         'f) Registro y formación: el Despacho mantendrá un registro de las herramientas de IA autorizadas y de sus '
         'usos, formará a su personal en su uso responsable y valorará la necesidad de una evaluación de impacto '
         '(art. 35 RGPD) antes de cada nuevo uso que pueda entrañar un alto riesgo.',

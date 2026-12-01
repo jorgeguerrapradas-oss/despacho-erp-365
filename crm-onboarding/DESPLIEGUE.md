@@ -19,7 +19,7 @@ Todo lo de esta carpeta está preparado **sin tenant**. Esta guía dice, en orde
 |---|---|---|
 | Correo, SharePoint, Forms, Teams, Power Automate estándar | Microsoft 365 Business Standard o Business Premium | Business Premium añade Intune y Defender, útiles para el art. 32 RGPD (portátiles cifrados y gestionados). |
 | Rellenar las plantillas Word desde un flujo | **Power Automate Premium** (por usuario), al menos para quien sea propietario de los flujos de los pasos 7 | El conector Word Online (Business) es **Premium**. |
-| CEGID Despachos | La que ya tiene | Se enlaza por la columna `CodigoCEGID`. |
+| Shine | La que ya tiene | Se enlaza por la columna `CodigoShine`. |
 
 Comprobar los precios y la disponibilidad de las licencias en el momento de contratar.
 
@@ -102,7 +102,7 @@ Antes de dar de alta el primer cliente real:
 
 1. **Análisis de riesgo por escrito y política expresa de admisión de clientes** (art. 7.1, párrafo segundo, y art. 26 de la Ley 10/2010; el art. 14.5.a remite a ella). Debe decir qué es riesgo bajo, medio y alto y cada cuánto se revisa (las opciones de `ProximaRevisionKYC` son una sugerencia).
 2. **Registro de actividades de tratamiento** (art. 30 RGPD): añadir *Gestión de clientes y diligencia debida* (base: art. 6.1.b y c) y *Comunicaciones comerciales* (base: art. 6.1.a).
-3. **Contratos de encargado** con Microsoft (los *Data Protection Addendum* de los Términos de Producto se aceptan al contratar) y con CEGID (art. 28 RGPD).
+3. **Contratos de encargado** con Microsoft (los *Data Protection Addendum* de los Términos de Producto se aceptan al contratar) con Shine y con **Anthropic** por Claude: plan profesional o de empresa con contrato de encargado (DPA) que incluya cláusulas contractuales tipo y excluya el entrenamiento con datos del despacho; nunca cuentas personales o gratuitas (art. 28 y art. 46.2.c RGPD; Anexo I, apartado 5, de la hoja de encargo).
 
 ## Paso 10. Prueba completa
 

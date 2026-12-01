@@ -77,8 +77,8 @@ $ColumnasClientes = @(
     # --- Identificación y contacto --------------------------------------------------
     @{ Interno = 'CodigoCliente';      Nombre = 'Código cliente';         Tipo = 'Texto'; Indexada = $true
        Descripcion = 'Código interno CLI-AAAA-NNNN. Lo asigna el flujo de alta.' }
-    @{ Interno = 'CodigoCEGID';        Nombre = 'Código cliente CEGID';   Tipo = 'Texto'; Indexada = $true
-       Descripcion = 'Código del cliente en CEGID Despachos, para enlazar con el ERP' }
+    @{ Interno = 'CodigoShine';        Nombre = 'Código cliente Shine';   Tipo = 'Texto'; Indexada = $true
+       Descripcion = 'Código del cliente en Shine, para enlazar con el ERP' }
     @{ Interno = 'TipoPersona';        Nombre = 'Tipo de persona';        Tipo = 'Eleccion'; Requerida = $true; Indexada = $true
        Opciones = @('Persona física', 'Persona jurídica', 'Entidad sin personalidad jurídica') }
     @{ Interno = 'NIFCliente';         Nombre = 'NIF/NIE/CIF';            Tipo = 'Texto'; Requerida = $true; Indexada = $true }
@@ -165,7 +165,7 @@ $VistasClientes = @(
        Campos = @('LinkTitle', 'CodigoCliente', 'NIFCliente', 'TipoPersona', 'EstadoOnboarding', 'IdentidadVerificada', 'TitularRealVerificado', 'NivelRiesgo', 'ResponsableCliente', 'Created')
        Query  = "<Where>$EnAlta</Where><OrderBy><FieldRef Name='Created' Ascending='FALSE'/></OrderBy>" }
     @{ Titulo = 'Clientes activos'
-       Campos = @('LinkTitle', 'CodigoCliente', 'CodigoCEGID', 'NIFCliente', 'ServiciosSolicitados', 'NivelRiesgo', 'ResponsableCliente')
+       Campos = @('LinkTitle', 'CodigoCliente', 'CodigoShine', 'NIFCliente', 'ServiciosSolicitados', 'NivelRiesgo', 'ResponsableCliente')
        Query  = "<Where><Eq><FieldRef Name='EstadoOnboarding'/><Value Type='Choice'>Cliente activo</Value></Eq></Where><OrderBy><FieldRef Name='Title'/></OrderBy>" }
     @{ Titulo = 'Revisión KYC próxima (30 días)'
        Campos = @('LinkTitle', 'CodigoCliente', 'NivelRiesgo', 'EsPRP', 'FechaDiligencia', 'ProximaRevisionKYC', 'CaducidadDocId', 'ResponsableCliente')

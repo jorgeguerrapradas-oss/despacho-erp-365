@@ -1,6 +1,6 @@
 # ERP del despacho sobre Microsoft 365
 
-Repositorio **privado** con la configuración, plantillas y diseños para automatizar la gestión del despacho (laboral, fiscal, contable, civil, mercantil y herencias) sobre **CEGID Despachos + Microsoft 365** (SharePoint, Power Automate, Copilot) con apoyo de Claude.
+Repositorio **privado** con la configuración, plantillas y diseños para automatizar la gestión del despacho (laboral, fiscal, contable, civil, mercantil y herencias) sobre **Shine (antes CEGID Despachos) + Microsoft 365** (SharePoint, Power Automate, Copilot) con apoyo de Claude.
 
 > Este repositorio contiene **solo configuración y documentación interna**. No se suben datos de clientes, expedientes reales ni credenciales.
 
@@ -18,7 +18,7 @@ Repositorio **privado** con la configuración, plantillas y diseños para automa
 
 Los flujos de Power Automate dependen de estos nombres internos de columna. Si se cambian, hay que actualizar a la vez el script, la plantilla y los flujos.
 
-- Biblioteca **Expedientes**: `NumExpediente`, `AreaExpediente`, `EstadoExpediente`, `ResponsableExp`, `CodigoCEGID`, `ConservarHasta`.
+- Biblioteca **Expedientes**: `NumExpediente`, `AreaExpediente`, `EstadoExpediente`, `ResponsableExp`, `CodigoShine`, `ConservarHasta`.
 - Lista **Control de Trámites** (`Lists/ControlTramites`): `FechaLimite`, `EstadoTramite`, `ResponsableTram`, `AvisoEnviado`.
 - Lista **Clientes** (`Lists/Clientes`): ver `crm-onboarding/README.md`.
 
@@ -32,7 +32,7 @@ Los flujos de Power Automate dependen de estos nombres internos de columna. Si s
 
 1. **Ejecutar el script de SharePoint en un sitio de pruebas**, siguiendo `sharepoint-script/INSTRUCCIONES.md` (primero con `-WhatIf`).
 2. **Construir los 4 flujos de Power Automate** del documento de diseño, empezando por el aviso de plazos de la lista Control de Trámites.
-3. **Conectar CEGID Despachos** con SharePoint mediante el campo `CodigoCEGID` (exportación/importación o API, según licencia).
+3. **Conectar Shine** con SharePoint mediante el campo `CodigoShine` (exportación/importación o API, según licencia).
 4. **Configurar Copilot** sobre la biblioteca Expedientes (permisos por área antes de activarlo).
 5. **Documentar en `docs/`** cada decisión y el registro de actividades de tratamiento afectado (art. 30 RGPD).
 

@@ -51,7 +51,7 @@ Cada control tiene **título y etiqueta iguales**. Power Automate los muestra po
 | `ClausulaFuero` | Lista | **Con consumidores, siempre «domicilio del Cliente»** (art. 54.2 LEC). |
 | `TratamientosEncargo`, `CategoriasInteresados`, `TiposDatos` | Texto | Anexo I, art. 28.3 RGPD. |
 | `CategoriasEspeciales` | Lista | Sí (laboral: bajas, cuotas sindicales) / No. Art. 9 RGPD. |
-| `AutorizaIA` | Lista | Anexo I, apartado 5: autoriza IA / solo con datos anonimizados o seudonimizados / no autoriza. Es la instrucción documentada del Cliente (art. 28.3.a RGPD). Guárdela también en la ficha del cliente. |
+| `AutorizaIA` | Lista | Anexo I, apartado 5 (Microsoft 365 Copilot y Claude, de Anthropic): autoriza IA / solo con datos anonimizados o seudonimizados / no autoriza. Es la instrucción documentada del Cliente (art. 28.3.a RGPD). Guárdela también en la ficha del cliente. |
 
 ## Base legal de la hoja de encargo (comprobada en el BOE consolidado el 01/12/2026)
 

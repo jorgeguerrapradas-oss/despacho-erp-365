@@ -16,4 +16,4 @@ Alta de clientes sobre SharePoint + Forms + Power Automate, con diligencia debid
 
 No cambiar sin actualizar a la vez el script, el formulario y los flujos: `CodigoCliente`, `NIFCliente`, `TipoPersona`, `EstadoOnboarding`, `IdentidadVerificada`, `TitularRealVerificado`, `EsPRP`, `NivelRiesgo`, `AutorizacionDireccion`, `ProximaRevisionKYC`, `CaducidadDocId`, `ConsentComercial`, `FechaRetiradaConsent`, `FechaBaja`, `ConservarHasta`.
 
-`CodigoCEGID` y `ConservarHasta` tienen el mismo nombre interno que en la biblioteca Expedientes a propósito.
+`CodigoShine` y `ConservarHasta` tienen el mismo nombre interno que en la biblioteca Expedientes a propósito.

@@ -18,7 +18,7 @@ Campos entre corchetes: rellenar con los datos del despacho antes de publicar.
 >
 > **Legitimación:** obligación legal (Ley 10/2010), medidas precontractuales y ejecución del contrato, y su consentimiento para los boletines.
 >
-> **Destinatarios:** administraciones y organismos públicos cuando el servicio lo requiera, y proveedores tecnológicos que tratan los datos por cuenta del despacho (entre ellos Microsoft). No se ceden datos a terceros salvo obligación legal.
+> **Destinatarios:** administraciones y organismos públicos cuando el servicio lo requiera, y proveedores tecnológicos que tratan los datos por cuenta del despacho (entre ellos Microsoft, Anthropic y Shine). Usamos herramientas de inteligencia artificial (Microsoft 365 Copilot y Claude) como apoyo, siempre con revisión de un profesional. No se ceden datos a terceros salvo obligación legal.
 >
 > **Derechos:** acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar el consentimiento en cualquier momento, escribiendo a [correo de privacidad]. Puede reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).
 >
@@ -61,17 +61,21 @@ Sí, los marcados como obligatorios. Los de identificación son un **requisito l
 
 - Administraciones públicas (Agencia Tributaria, Seguridad Social, registros, juzgados…) cuando sea necesario para el servicio encargado o lo exija la ley.
 - Servicio Ejecutivo de la Comisión de Prevención del Blanqueo de Capitales (SEPBLAC) y demás autoridades, en los casos previstos en la Ley 10/2010.
-- Proveedores que tratan datos **por cuenta del despacho** como encargados del tratamiento, con contrato conforme al art. 28 RGPD: Microsoft Ireland Operations Ltd. (Microsoft 365: correo, SharePoint, Forms), [proveedor del programa de gestión, p. ej. CEGID], [otros].
+- Proveedores que tratan datos **por cuenta del despacho** como encargados del tratamiento, con contrato conforme al art. 28 RGPD: Microsoft Ireland Operations Ltd. (Microsoft 365: correo, SharePoint, Forms, y Microsoft 365 Copilot), Anthropic [entidad contratante] (Claude, asistente de inteligencia artificial), [entidad titular de Shine] (Shine, programa de gestión), [otros].
 
 (art. 13.1.e RGPD)
 
 ### 5. ¿Hay transferencias internacionales?
 
-Microsoft almacena los datos de los clientes de la UE dentro de la Unión Europea (*EU Data Boundary*), pero puede acceder a ellos desde fuera para soporte y seguridad. Microsoft Corporation está adherida al Marco de Privacidad de Datos UE-EE. UU., objeto de la Decisión de Ejecución (UE) 2023/1795 de la Comisión, de 10 de julio de 2023, de adecuación (art. 45 RGPD), y además ofrece cláusulas contractuales tipo (art. 46.2.c RGPD). Puede pedir copia de estas garantías en [correo de privacidad]. (art. 13.1.f RGPD)
+Microsoft almacena los datos de los clientes de la UE dentro de la Unión Europea (*EU Data Boundary*), pero puede acceder a ellos desde fuera para soporte y seguridad. Microsoft Corporation está adherida al Marco de Privacidad de Datos UE-EE. UU., objeto de la Decisión de Ejecución (UE) 2023/1795 de la Comisión, de 10 de julio de 2023, de adecuación (art. 45 RGPD), y además ofrece cláusulas contractuales tipo (art. 46.2.c RGPD). Anthropic, proveedor de Claude, puede tratar los datos en Estados Unidos; esa transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea incluidas en su contrato de encargado (art. 46.2.c RGPD). Puede pedir copia de estas garantías en [correo de privacidad]. (art. 13.1.f RGPD)
 
-> **Comprobar al publicar:** la vigencia de la Decisión 2023/1795 y la adhesión de Microsoft en <https://www.dataprivacyframework.gov>. Si se usan funciones de IA (Copilot o Claude en Microsoft 365), revisar si el tratamiento sale del EU Data Boundary y actualizar este apartado.
+> **Comprobar al publicar:** la vigencia de la Decisión 2023/1795 y la adhesión de Microsoft en <https://www.dataprivacyframework.gov>; la entidad de Anthropic con la que se contrata Claude, que su contrato de encargado (DPA) incluya cláusulas contractuales tipo y que el plan contratado excluya el entrenamiento con datos del despacho; y si los modelos de Anthropic dentro de Copilot tratan datos fuera del EU Data Boundary.
 
-### 6. ¿Cuánto tiempo conservamos sus datos?
+### 6. ¿Usamos inteligencia artificial?
+
+Sí, como herramienta de apoyo. El despacho usa Microsoft 365 Copilot y Claude (de Anthropic) para resumir y clasificar documentación, extraer datos de facturas y notificaciones y preparar borradores. Todo resultado lo revisa un profesional del despacho antes de usarse; la inteligencia artificial no toma decisiones sobre usted (ver apartado 9). Los proveedores tratan los datos como encargados del despacho y, según sus condiciones contractuales, no los usan para entrenar sus modelos. El despacho actúa como responsable del despliegue de estos sistemas (art. 3.4 del Reglamento (UE) 2024/1689, de Inteligencia Artificial).
+
+### 7. ¿Cuánto tiempo conservamos sus datos?
 
 | Datos | Plazo | Base |
 |---|---|---|
@@ -83,21 +87,22 @@ Microsoft almacena los datos de los clientes de la UE dentro de la Unión Europe
 
 Al terminar cada plazo los datos se **bloquean** (solo accesibles para jueces, tribunales y autoridades, durante la prescripción de posibles responsabilidades) y después se destruyen (art. 32 LOPDGDD). (art. 13.2.a RGPD)
 
-### 7. ¿Cuáles son sus derechos?
+### 8. ¿Cuáles son sus derechos?
 
 Acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad (arts. 15 a 22 RGPD), y retirar el consentimiento en cualquier momento. Escriba a [correo de privacidad] indicando qué derecho ejerce. Si considera que no se han atendido, puede reclamar ante la **Agencia Española de Protección de Datos** (C/ Jorge Juan 6, 28001 Madrid, <https://www.aepd.es>). (art. 13.2.b, c y d RGPD)
 
 Tenga en cuenta que la obligación de conservación de la Ley 10/2010 puede impedir suprimir los datos de diligencia debida antes de que pasen 10 años (art. 17.3.b RGPD).
 
-### 8. ¿Tomamos decisiones automatizadas?
+### 9. ¿Tomamos decisiones automatizadas?
 
-No. Ninguna decisión sobre usted se toma únicamente de forma automatizada ni se elaboran perfiles con efectos jurídicos (art. 22 RGPD). (art. 13.2.f RGPD)
+No. Ninguna decisión sobre usted se toma únicamente de forma automatizada, tampoco con inteligencia artificial, ni se elaboran perfiles con efectos jurídicos (art. 22 RGPD). (art. 13.2.f RGPD)
 
 ---
 
 ## Fuentes comprobadas (01/12/2026)
 
-- Reglamento (UE) 2016/679, arts. 6, 7, 13, 17, 22, 28, 45 y 46. Texto consolidado en EUR-Lex (CELEX 32016R0679).
+- Reglamento (UE) 2016/679, arts. 6, 7, 13, 17, 22, 28, 45 y 46.
+- Reglamento (UE) 2024/1689 (Inteligencia Artificial), art. 3.4. Versión consolidada de 27/07/2026 (CELEX 32024R1689). Texto consolidado en EUR-Lex (CELEX 32016R0679).
 - LO 3/2018, arts. 11 y 32. BOE-A-2018-16673, texto consolidado.
 - Ley 10/2010, arts. 2.1.m, 3, 4, 5, 14 y 25. BOE-A-2010-6737, texto consolidado (art. 2 en la redacción vigente desde el 01/10/2026, dada por el Real Decreto-ley 25/2026).
 - Ley 34/2002 (LSSI-CE), art. 21. BOE-A-2002-13758, texto consolidado.
