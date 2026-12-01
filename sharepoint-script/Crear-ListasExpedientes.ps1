@@ -67,8 +67,8 @@ $ColumnasExpedientes = @(
        Descripcion = 'Formato AAAA-AREA-NNNN, según la hoja Numeración Expedientes' }
     @{ Interno = 'Cliente';           Nombre = 'Cliente';              Tipo = 'Texto';    Indexada = $true }
     @{ Interno = 'NIFCliente';        Nombre = 'NIF/CIF cliente';      Tipo = 'Texto';    Indexada = $true }
-    @{ Interno = 'CodigoCEGID';       Nombre = 'Código cliente CEGID'; Tipo = 'Texto';    Indexada = $true
-       Descripcion = 'Código del cliente en CEGID Despachos, para enlazar con el ERP' }
+    @{ Interno = 'CodigoShine';       Nombre = 'Código cliente Shine'; Tipo = 'Texto';    Indexada = $true
+       Descripcion = 'Código del cliente en Shine, para enlazar con el ERP' }
     @{ Interno = 'AreaExpediente';    Nombre = 'Área';                 Tipo = 'Eleccion'; Opciones = $Areas; Indexada = $true }
     @{ Interno = 'TipoDocumento';     Nombre = 'Tipo de documento';    Tipo = 'Eleccion'
        Opciones = @('Escrito', 'Contrato', 'Modelo tributario', 'Notificación', 'Resolución', 'Sentencia', 'Poder', 'Escritura', 'Factura', 'Nómina', 'Correspondencia', 'Documentación del cliente', 'Otros') }

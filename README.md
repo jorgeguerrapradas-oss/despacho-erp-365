@@ -1,6 +1,6 @@
 # ERP del despacho sobre Microsoft 365
 
-Repositorio **privado** con la configuración, plantillas y diseños para automatizar la gestión del despacho (laboral, fiscal, contable, civil, mercantil y herencias) sobre **CEGID Despachos + Microsoft 365** (SharePoint, Power Automate, Copilot) con apoyo de Claude.
+Repositorio **privado** con la configuración, plantillas y diseños para automatizar la gestión del despacho (laboral, fiscal, contable, civil, mercantil y herencias) sobre **Shine (antes CEGID Despachos) + Microsoft 365** (SharePoint, Power Automate, Copilot) con apoyo de Claude.
 
 > Este repositorio contiene **solo configuración y documentación interna**. No se suben datos de clientes, expedientes reales ni credenciales.
 
@@ -11,14 +11,16 @@ Repositorio **privado** con la configuración, plantillas y diseños para automa
 | `plantillas/` | `Plantilla_Expedientes_SharePoint.xlsx`: plantilla de expedientes (11 hojas, checklists por área con base legal). Códigos de área: HER, LAB, FIS, CIV, MER, CON, ADM, OTR. | v1 |
 | `sharepoint-script/` | Scripts PnP.PowerShell para crear (`Crear-ListasExpedientes.ps1`) y revertir (`Revertir-ListasExpedientes.ps1`) la biblioteca **Expedientes** y la lista **Control de Trámites**, con `INSTRUCCIONES.md` paso a paso. | Sin ejecutar aún |
 | `automatizaciones/` | `Diseno_automatizaciones_Power_Automate.docx`: diseño de 4 flujos de Power Automate. | Diseño |
+| `crm-onboarding/` | CRM de alta de clientes: lista **Clientes** con KYC (Ley 10/2010) y RGPD, formulario de Forms, aviso RGPD por capas, plantillas Word de presupuesto y hoja de encargo (con anexo art. 28 RGPD), guía de gastos deducibles del autónomo y `DESPLIEGUE.md`. | Preparado sin tenant |
 | `docs/` | Documentación adicional (decisiones, procedimientos). | Vacía |
 
 ### Nombres internos que no deben cambiarse
 
 Los flujos de Power Automate dependen de estos nombres internos de columna. Si se cambian, hay que actualizar a la vez el script, la plantilla y los flujos.
 
-- Biblioteca **Expedientes**: `NumExpediente`, `AreaExpediente`, `EstadoExpediente`, `ResponsableExp`, `CodigoCEGID`, `ConservarHasta`.
+- Biblioteca **Expedientes**: `NumExpediente`, `AreaExpediente`, `EstadoExpediente`, `ResponsableExp`, `CodigoShine`, `ConservarHasta`.
 - Lista **Control de Trámites** (`Lists/ControlTramites`): `FechaLimite`, `EstadoTramite`, `ResponsableTram`, `AvisoEnviado`.
+- Lista **Clientes** (`Lists/Clientes`): ver `crm-onboarding/README.md`.
 
 ## Por qué es privado y qué no se sube (base legal)
 
@@ -30,7 +32,7 @@ Los flujos de Power Automate dependen de estos nombres internos de columna. Si s
 
 1. **Ejecutar el script de SharePoint en un sitio de pruebas**, siguiendo `sharepoint-script/INSTRUCCIONES.md` (primero con `-WhatIf`).
 2. **Construir los 4 flujos de Power Automate** del documento de diseño, empezando por el aviso de plazos de la lista Control de Trámites.
-3. **Conectar CEGID Despachos** con SharePoint mediante el campo `CodigoCEGID` (exportación/importación o API, según licencia).
+3. **Conectar Shine** con SharePoint mediante el campo `CodigoShine` (exportación/importación o API, según licencia).
 4. **Configurar Copilot** sobre la biblioteca Expedientes (permisos por área antes de activarlo).
 5. **Documentar en `docs/`** cada decisión y el registro de actividades de tratamiento afectado (art. 30 RGPD).
 

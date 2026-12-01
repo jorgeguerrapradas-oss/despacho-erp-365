@@ -124,7 +124,7 @@ Control de versiones activado (100 versiones) y creación de carpetas permitida.
 | Nº Expediente | Texto | Indexada. Formato según la hoja *Numeración Expedientes* |
 | Cliente | Texto | Indexada |
 | NIF/CIF cliente | Texto | Indexada |
-| Código cliente CEGID | Texto | Indexada. Enlace con el ERP |
+| Código cliente Shine | Texto | Indexada. Enlace con el ERP |
 | Área | Elección | Laboral, Fiscal, Contable, Civil, Mercantil, Herencias y sucesiones, Administrativo, Otros |
 | Tipo de documento | Elección | Escrito, Contrato, Modelo tributario, Notificación… |
 | Estado del expediente | Elección | Abierto (por defecto), En trámite, Pendiente del cliente, Cerrado, Archivado |

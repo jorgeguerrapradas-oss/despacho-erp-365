@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 $NombreBiblioteca = 'Expedientes'
 $NombreLista      = 'Control de Trámites'
 
-$CamposBiblioteca = @('NumExpediente', 'Cliente', 'NIFCliente', 'CodigoCEGID', 'AreaExpediente', 'TipoDocumento',
+$CamposBiblioteca = @('NumExpediente', 'Cliente', 'NIFCliente', 'CodigoShine', 'AreaExpediente', 'TipoDocumento',
                       'EstadoExpediente', 'ResponsableExp', 'Ejercicio', 'FechaApertura', 'FechaCierre',
                       'Confidencialidad', 'ConservarHasta', 'ObservacionesExp')
 $VistasBiblioteca = @('Todos los expedientes', 'Por área', 'Mis expedientes', 'Pendientes de purga RGPD')
