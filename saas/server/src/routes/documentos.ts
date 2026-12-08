@@ -81,6 +81,7 @@ documentosRouter.get('/', ah(async (req, res) => {
     if (Q[k]) { params.push(Q[k]); w.push(`d.${k} = $${params.length}`); }
   }
   if (Q.departamento_id) { params.push(Q.departamento_id); w.push(`coalesce(d.departamento_id, e.departamento_id) = $${params.length}`); }
+  if (Q.sin_expediente === 'true') w.push('d.expediente_id IS NULL');
   if (Q.etiqueta) { params.push(Q.etiqueta); w.push(`$${params.length} = ANY(d.etiquetas)`); }
   if (Q.plantillas === 'true') w.push('d.es_plantilla'); else if (Q.plantillas !== 'todas') w.push('NOT d.es_plantilla');
   if (Q.caducados === 'true') w.push('d.fecha_caducidad IS NOT NULL AND d.fecha_caducidad <= current_date + 30');
@@ -98,6 +99,26 @@ documentosRouter.get('/tipos', (_req, res) => { res.json(TIPOS_DOCUMENTO); });
 
 documentosRouter.get('/etiquetas', ah(async (_req, res) => {
   res.json((await q<{ e: string }>(`SELECT DISTINCT unnest(etiquetas) AS e FROM documentos WHERE es_ultima ORDER BY 1`)).map((r) => r.e));
+}));
+
+/** Carpetas automáticas: una por cliente y, dentro, una por expediente (más la carpeta general del cliente). */
+documentosRouter.get('/carpetas', ah(async (req, res) => {
+  const params: unknown[] = [];
+  const f = filtroExpedientes(req.user!, 'e', params);
+  const conf = ['admin', 'director', 'responsable'].includes(req.user!.rol) ? 'TRUE' : (params.push(req.user!.id), `(NOT d.confidencial OR d.subido_por = $${params.length})`);
+  const base = `d.es_ultima AND NOT d.es_plantilla AND (d.expediente_id IS NULL OR ${f}) AND ${conf}`;
+  if (!req.query.cliente_id) {
+    if (req.query.q) params.push(`%${req.query.q}%`);
+    const filtroQ = req.query.q ? `AND f_norm(c.nombre || ' ' || c.codigo) LIKE f_norm($${params.length})` : '';
+    return res.json(await q(`SELECT c.id, c.codigo, c.nombre, count(d.id)::int AS documentos, max(d.created_at) AS ultimo
+      FROM clientes c JOIN documentos d ON d.cliente_id = c.id LEFT JOIN expedientes e ON e.id = d.expediente_id
+      WHERE c.estado <> 'bloqueado' AND ${base} ${filtroQ} GROUP BY c.id ORDER BY c.nombre LIMIT 500`, params));
+  }
+  params.push(req.query.cliente_id);
+  res.json(await q(`SELECT e.id AS expediente_id, coalesce(e.numero, 'General del cliente') AS carpeta, e.asunto, dp.codigo AS departamento_codigo, dp.color AS departamento_color,
+      count(d.id)::int AS documentos, max(d.created_at) AS ultimo
+    FROM documentos d LEFT JOIN expedientes e ON e.id = d.expediente_id LEFT JOIN departamentos dp ON dp.id = e.departamento_id
+    WHERE d.cliente_id = $${params.length} AND ${base} GROUP BY e.id, dp.codigo, dp.color ORDER BY e.numero NULLS FIRST`, params));
 }));
 
 /** Documentación pendiente de recibir en expedientes abiertos. */

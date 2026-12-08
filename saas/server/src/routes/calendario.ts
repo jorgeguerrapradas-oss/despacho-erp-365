@@ -38,6 +38,7 @@ calendarioRouter.get('/', ah(async (req, res) => {
   if (!veTodo(req.user!)) { params.push(req.user!.departamento_id, req.user!.id); w.push(`(v.departamento_id IS NULL OR v.departamento_id = $${params.length - 1} OR EXISTS (SELECT 1 FROM vencimiento_destinatarios x WHERE x.vencimiento_id = v.id AND x.usuario_id = $${params.length}))`); }
   if (Q.departamento_id) { params.push(Q.departamento_id); w.push(`v.departamento_id = $${params.length}`); }
   if (Q.tipo) { params.push(Q.tipo.split(',')); w.push(`v.tipo = ANY($${params.length})`); }
+  for (const k of ['expediente_id', 'cliente_id', 'vehiculo_id', 'trabajador_id']) if (Q[k]) { params.push(Q[k]); w.push(`v.${k} = $${params.length}`); }
   if (Q.ocultar_completados === 'true') w.push('NOT v.completado');
   if (Q.mios === 'true') { params.push(req.user!.id); w.push(`EXISTS (SELECT 1 FROM vencimiento_destinatarios x WHERE x.vencimiento_id = v.id AND x.usuario_id = $${params.length})`); }
   const venc = await q(`SELECT 'vencimiento' AS origen_evento, v.id, v.titulo, v.descripcion, v.tipo, v.fecha, v.hora, v.critico, v.completado, v.avisos_dias,
@@ -53,6 +54,8 @@ calendarioRouter.get('/', ah(async (req, res) => {
     p2.push(req.user!.id);
     const w2 = [`t.fecha_limite BETWEEN $1 AND $2`, `((t.expediente_id IS NOT NULL AND ${f2}) OR t.responsable_id = $${p2.length} OR ${['admin', 'director'].includes(req.user!.rol) ? 'TRUE' : 'FALSE'})`];
     if (Q.departamento_id) { p2.push(Q.departamento_id); w2.push(`e.departamento_id = $${p2.length}`); }
+    for (const k of ['expediente_id', 'cliente_id']) if (Q[k]) { p2.push(Q[k]); w2.push(`t.${k} = $${p2.length}`); }
+    if (Q.vehiculo_id || Q.trabajador_id) w2.push('FALSE');
     if (Q.ocultar_completados === 'true') w2.push(`t.estado <> 'completada'`);
     if (Q.mios === 'true') { p2.push(req.user!.id); w2.push(`t.responsable_id = $${p2.length}`); }
     tareas = await q(`SELECT 'tarea' AS origen_evento, t.id, t.titulo, t.descripcion, 'tarea' AS tipo, t.fecha_limite AS fecha, NULL AS hora,

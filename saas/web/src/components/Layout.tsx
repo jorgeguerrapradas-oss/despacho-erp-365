@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, BarChart3, Briefcase, Calculator, CalendarDays, Car, CheckSquare, ChevronDown, FileText, FolderOpen, Landmark, LayoutDashboard, LogOut, Menu,
@@ -7,7 +7,7 @@ import { api, qs } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useDepartamentos } from '../lib/datos';
 import { fFechaHora } from '../lib/formato';
-import { Boton, Dep, Modal, cx } from './ui';
+import { Boton, Cargando, Dep, Modal, cx } from './ui';
 
 const ICONOS: Record<string, any> = { LAB: Briefcase, FIS: Calculator, ADM: Landmark, TRA: Car };
 const RUTA_DEP: Record<string, string> = { LAB: '/laboral', FIS: '/fiscal', ADM: '/administrativo', TRA: '/trafico' };
@@ -208,7 +208,7 @@ export function Layout() {
         {usuario?.debe_cambiar_password && (
           <div className="flex items-center gap-2 bg-amber-50 px-5 py-2 text-sm text-amber-900"><AlertTriangle className="size-4" />Debe cambiar la contraseña asignada. <Link to="/perfil" className="font-semibold underline">Cambiar ahora</Link></div>
         )}
-        <main className="scroll-fino flex-1 overflow-y-auto px-3 py-5 sm:px-6"><Outlet /></main>
+        <main className="scroll-fino flex-1 overflow-y-auto px-3 py-5 sm:px-6"><Suspense fallback={<Cargando />}><Outlet /></Suspense></main>
       </div>
       <Modal abierto={aviso} onCerrar={seguir} titulo="¿Sigue ahí?" ancho="max-w-md"
         pie={<><Boton variante="secundario" onClick={() => logout()}>Cerrar sesión</Boton><Boton onClick={seguir}>Continuar trabajando</Boton></>}>

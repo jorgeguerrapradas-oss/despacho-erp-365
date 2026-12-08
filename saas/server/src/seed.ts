@@ -196,7 +196,7 @@ async function main() {
     ['303', 'IVA. Autoliquidación', 'trimestral', 'Art. 164.Uno.6.º Ley 37/1992; art. 71 RD 1624/1992'],
     ['111', 'Retenciones e ingresos a cuenta (trabajo y actividades)', 'trimestral', 'Art. 108 RD 439/2007'],
     ['115', 'Retenciones de arrendamientos urbanos', 'trimestral', 'Art. 108 RD 439/2007'],
-    ['130', 'Pago fraccionado IRPF (estimación directa)', 'trimestral', 'Art. 99 Ley 35/2006; arts. 109 y 110 RD 439/2007'],
+    ['130', 'Pago fraccionado IRPF (estimación directa)', 'trimestral', 'Art. 99 Ley 35/2006; arts. 109 a 111 RD 439/2007'],
     ['202', 'Pago fraccionado Impuesto sobre Sociedades', 'anual', 'Art. 40 Ley 27/2014'],
     ['390', 'IVA. Declaración resumen anual', 'anual', 'Art. 71.7 RD 1624/1992'],
     ['190', 'Resumen anual de retenciones', 'anual', 'Art. 108.3 RD 439/2007'],
@@ -282,15 +282,12 @@ async function main() {
   // (misma lógica que POST /fiscal/calendario/generar)
   const fest = new Set(cfg.festivos as string[]);
   const { ajustarAHabil } = await import('./lib/fechas.js');
-  const plazos: Record<string, [string, number, number, number][]> = {
-    trimestral: [['1T', 4, 20, 0], ['2T', 7, 20, 0], ['3T', 10, 20, 0], ['4T', 1, 30, 1]],
-    '202': [['1P', 4, 20, 0], ['2P', 10, 20, 0], ['3P', 12, 20, 0]], '390': [['0A', 1, 30, 1]], '190': [['0A', 1, 31, 1]], '347': [['0A', 2, 28, 1]], '100': [['0A', 6, 30, 1]], '200': [['0A', 7, 25, 1]],
-  };
+  const { plazosPorDefecto, fechaBase } = await import('./lib/plazosFiscales.js');
   for (const ej of [2025, 2026, 2027]) {
     for (const o of await q<any>('SELECT * FROM obligaciones_fiscales')) {
-      for (const [per, mes, dia, mas] of plazos[o.modelo] ?? plazos.trimestral) {
-        const base = `${ej + mas}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
-        await q(`INSERT INTO calendario_fiscal(obligacion_id, ejercicio, periodo, fecha_inicio, fecha_limite) VALUES ($1,$2,$3,$4,$5)`, [o.id, ej, per, `${base.slice(0, 8)}01`, ajustarAHabil(base, fest)]);
+      for (const p of plazosPorDefecto(o.modelo, o.periodicidad)) {
+        const base = fechaBase(p, ej);
+        await q(`INSERT INTO calendario_fiscal(obligacion_id, ejercicio, periodo, fecha_inicio, fecha_limite) VALUES ($1,$2,$3,$4,$5)`, [o.id, ej, p.periodo, `${base.slice(0, 8)}01`, ajustarAHabil(base, fest)]);
       }
     }
   }

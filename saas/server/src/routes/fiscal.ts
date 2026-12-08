@@ -9,36 +9,9 @@ import { bool, fecha, fechaReq, id, idReq, num, txt, txtReq } from '../lib/valid
 import { ajustarAHabil } from '../lib/fechas.js';
 import { festivos } from './maestros.js';
 import { generarObligacionesPeriodicas } from '../lib/automatizaciones.js';
+import { fechaBase, plazosPorDefecto } from '../lib/plazosFiscales.js';
 
 export const fiscalRouter = Router();
-
-// ---------------------------------------------------------------------------
-// Plazos por defecto (configurables después en el calendario fiscal).
-// Trimestrales: 1-20 abril, julio y octubre; 4T hasta el 30 de enero (art. 71.4 RD 1624/1992 RIVA;
-// arts. 108 y 110 RD 439/2007 RIRPF). Mensuales: hasta el 20 del mes siguiente (diciembre: 30 de enero).
-// Si el último día es inhábil se traslada al primer día hábil siguiente.
-// ---------------------------------------------------------------------------
-type Plazo = { periodo: string; mes: number; dia: number; anioMas: number };
-const TRIMESTRAL: Plazo[] = [
-  { periodo: '1T', mes: 4, dia: 20, anioMas: 0 }, { periodo: '2T', mes: 7, dia: 20, anioMas: 0 },
-  { periodo: '3T', mes: 10, dia: 20, anioMas: 0 }, { periodo: '4T', mes: 1, dia: 30, anioMas: 1 },
-];
-const MENSUAL: Plazo[] = Array.from({ length: 12 }, (_, i) => ({ periodo: String(i + 1).padStart(2, '0'), mes: i === 11 ? 1 : i + 2, dia: i === 11 ? 30 : 20, anioMas: i === 11 ? 1 : 0 }));
-const ANUALES: Record<string, Plazo[]> = {
-  '390': [{ periodo: '0A', mes: 1, dia: 30, anioMas: 1 }],
-  '190': [{ periodo: '0A', mes: 1, dia: 31, anioMas: 1 }],
-  '180': [{ periodo: '0A', mes: 1, dia: 31, anioMas: 1 }],
-  '347': [{ periodo: '0A', mes: 2, dia: 28, anioMas: 1 }],
-  '100': [{ periodo: '0A', mes: 6, dia: 30, anioMas: 1 }],
-  '200': [{ periodo: '0A', mes: 7, dia: 25, anioMas: 1 }],
-  '202': [{ periodo: '1P', mes: 4, dia: 20, anioMas: 0 }, { periodo: '2P', mes: 10, dia: 20, anioMas: 0 }, { periodo: '3P', mes: 12, dia: 20, anioMas: 0 }],
-};
-function plazosPorDefecto(modelo: string, periodicidad: string): Plazo[] {
-  if (ANUALES[modelo]) return ANUALES[modelo];
-  if (periodicidad === 'mensual') return MENSUAL;
-  if (periodicidad === 'trimestral') return TRIMESTRAL;
-  return [{ periodo: '0A', mes: 1, dia: 31, anioMas: 1 }];
-}
 
 // ---------- Catálogo de obligaciones ----------
 const esquemaOblig = z.object({
@@ -74,9 +47,7 @@ fiscalRouter.post('/calendario/generar', requiere('configurar'), ah(async (req, 
   let n = 0;
   for (const o of obls) {
     for (const p of plazosPorDefecto(o.modelo, o.periodicidad)) {
-      const anio = ejercicio + p.anioMas;
-      const ultimo = new Date(Date.UTC(anio, p.mes, 0)).getUTCDate();
-      const base = `${anio}-${String(p.mes).padStart(2, '0')}-${String(Math.min(p.dia, ultimo)).padStart(2, '0')}`;
+      const base = fechaBase(p, ejercicio);
       const r = await q(`INSERT INTO calendario_fiscal(obligacion_id, ejercicio, periodo, fecha_inicio, fecha_limite) VALUES ($1,$2,$3,$4,$5)
         ON CONFLICT (obligacion_id, ejercicio, periodo) DO NOTHING RETURNING id`, [o.id, ejercicio, p.periodo, `${base.slice(0, 8)}01`, ajustarAHabil(base, fest)]);
       n += r.length;

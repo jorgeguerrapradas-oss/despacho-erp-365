@@ -191,7 +191,7 @@ export function ProveedorUI({ children }: { children: ReactNode }) {
 
 // ------------------------------------------------------------------ Tabla
 export interface Columna<T> { clave: string; titulo: string; render?: (f: T) => ReactNode; ordenable?: boolean; className?: string; oculta?: 'sm' | 'md' | 'lg' }
-export function Tabla<T extends { id?: number | string }>({ columnas, filas, onFila, orden, onOrden, vacio = 'No hay registros', claveFila }:
+export function Tabla<T = any>({ columnas, filas, onFila, orden, onOrden, vacio = 'No hay registros', claveFila }:
   { columnas: Columna<T>[]; filas: T[]; onFila?: (f: T) => void; orden?: { campo: string; dir: 'asc' | 'desc' }; onOrden?: (campo: string) => void; vacio?: string; claveFila?: (f: T, i: number) => string | number }) {
   const ocultar = (o?: string) => (o === 'sm' ? 'hidden sm:table-cell' : o === 'md' ? 'hidden md:table-cell' : o === 'lg' ? 'hidden lg:table-cell' : '');
   if (!filas.length) return <Vacio texto={vacio} />;
@@ -211,7 +211,7 @@ export function Tabla<T extends { id?: number | string }>({ columnas, filas, onF
         </thead>
         <tbody className="divide-y divide-slate-100">
           {filas.map((f, i) => (
-            <tr key={claveFila ? claveFila(f, i) : (f.id ?? i)} onClick={onFila ? () => onFila(f) : undefined} className={cx(onFila && 'cursor-pointer hover:bg-marca-50/60')}>
+            <tr key={claveFila ? claveFila(f, i) : ((f as any).id ?? i)} onClick={onFila ? () => onFila(f) : undefined} className={cx(onFila && 'cursor-pointer hover:bg-marca-50/60')}>
               {columnas.map((c) => <td key={c.clave} className={cx('px-3 py-2.5 align-top', ocultar(c.oculta), c.className)}>{c.render ? c.render(f) : (f as any)[c.clave]}</td>)}
             </tr>
           ))}

@@ -1,122 +1,92 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ApiError } from './lib/api';
+import { AuthProvider, useAuth } from './lib/auth';
+import { Cargando, ProveedorUI, Vacio } from './components/ui';
+import { Layout } from './components/Layout';
+import Login from './pages/Login';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Clientes = lazy(() => import('./pages/Clientes'));
+const ClienteFicha = lazy(() => import('./pages/ClienteFicha'));
+const Expedientes = lazy(() => import('./pages/Expedientes'));
+const ExpedienteFicha = lazy(() => import('./pages/ExpedienteFicha'));
+const Laboral = lazy(() => import('./pages/Laboral'));
+const Fiscal = lazy(() => import('./pages/Fiscal'));
+const Administrativo = lazy(() => import('./pages/Administrativo'));
+const Trafico = lazy(() => import('./pages/Trafico'));
+const VehiculoFicha = lazy(() => import('./pages/Trafico').then((m) => ({ default: m.VehiculoFicha })));
+const Documentos = lazy(() => import('./pages/Documentos'));
+const Calendario = lazy(() => import('./pages/Calendario'));
+const Tareas = lazy(() => import('./pages/Tareas'));
+const Facturacion = lazy(() => import('./pages/Facturacion'));
+const FacturaFicha = lazy(() => import('./pages/FacturaFicha'));
+const PresupuestoFicha = lazy(() => import('./pages/FacturaFicha').then((m) => ({ default: m.PresupuestoFicha })));
+const Comunicaciones = lazy(() => import('./pages/Comunicaciones'));
+const Informes = lazy(() => import('./pages/Informes'));
+const Empleados = lazy(() => import('./pages/Empleados'));
+const Administracion = lazy(() => import('./pages/Administracion'));
+const Perfil = lazy(() => import('./pages/Perfil'));
 
-function App() {
-  const [count, setCount] = useState(0)
+const qc = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 15_000,
+      refetchOnWindowFocus: false,
+      retry: (n, e) => !(e instanceof ApiError && [401, 403, 404].includes(e.status)) && n < 2,
+    },
+  },
+});
 
+function Rutas() {
+  const { usuario, cargando, puede } = useAuth();
+  if (cargando) return <Cargando texto="Iniciando sesión…" />;
+  if (!usuario) return <Login />;
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <Suspense fallback={<Cargando />}>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="clientes" element={<Clientes />} />
+        <Route path="clientes/:id" element={<ClienteFicha />} />
+        <Route path="expedientes" element={<Expedientes />} />
+        <Route path="expedientes/:id" element={<ExpedienteFicha />} />
+        <Route path="laboral" element={<Laboral />} />
+        <Route path="fiscal" element={<Fiscal />} />
+        <Route path="administrativo" element={<Administrativo />} />
+        <Route path="trafico" element={<Trafico />} />
+        <Route path="trafico/vehiculos/:id" element={<VehiculoFicha />} />
+        <Route path="documentos" element={<Documentos />} />
+        <Route path="calendario" element={<Calendario />} />
+        <Route path="tareas" element={<Tareas />} />
+        <Route path="comunicaciones" element={<Comunicaciones />} />
+        {puede('ver_facturacion') && <>
+          <Route path="facturacion" element={<Facturacion />} />
+          <Route path="facturacion/facturas/:id" element={<FacturaFicha />} />
+          <Route path="facturacion/presupuestos/:id" element={<PresupuestoFicha />} />
+        </>}
+        {puede('informes') && <Route path="informes" element={<Informes />} />}
+        <Route path="empleados" element={<Empleados />} />
+        {(puede('configurar') || puede('ver_auditoria')) && <Route path="administracion" element={<Administracion />} />}
+        <Route path="perfil" element={<Perfil />} />
+        <Route path="login" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Vacio texto="La página solicitada no existe o no tiene permiso para verla." />} />
+      </Route>
+    </Routes>
+    </Suspense>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <QueryClientProvider client={qc}>
+      <ProveedorUI>
+        <BrowserRouter>
+          <AuthProvider>
+            <Rutas />
+          </AuthProvider>
+        </BrowserRouter>
+      </ProveedorUI>
+    </QueryClientProvider>
+  );
+}
