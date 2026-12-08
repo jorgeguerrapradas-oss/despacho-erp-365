@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storage/
+storage-test/
+*.log
+.env
+!.env.example
+*.tsbuildinfo
