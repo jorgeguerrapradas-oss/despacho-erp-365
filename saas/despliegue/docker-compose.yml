@@ -1,0 +1,80 @@
+# Despliegue en un servidor propio (VPS) con HTTPS automático.
+# Uso: ver saas/docs/DESPLIEGUE.md.  cp .env.example .env  →  completar  →  docker compose up -d --build
+name: despacho
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: despacho
+      POSTGRES_USER: despacho
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      TZ: Europe/Madrid
+    volumes:
+      - bd:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U despacho -d despacho"]
+      interval: 10s
+      retries: 10
+    # Sin puertos publicados: la base de datos solo es accesible desde la red interna de Docker.
+
+  app:
+    build: ..
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://despacho:${POSTGRES_PASSWORD}@db:5432/despacho
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Defina ENCRYPTION_KEY en .env (openssl rand -hex 32)}
+      COOKIE_SECURE: "true"
+      WEB_ORIGIN: https://${DOMINIO:?Defina DOMINIO en .env}
+      SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-30}
+      SESSION_MAX_HOURS: ${SESSION_MAX_HOURS:-12}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_NOMBRE: ${ADMIN_NOMBRE:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DESPACHO_NOMBRE: ${DESPACHO_NOMBRE:-}
+      DESPACHO_NIF: ${DESPACHO_NIF:-}
+    volumes:
+      - documentos:/datos/documentos
+
+  caddy:
+    # Proxy inverso con certificado HTTPS gratuito (Let's Encrypt) renovado automáticamente
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+      - caddy_config:/config
+
+  copias:
+    # Copia de seguridad diaria (02:30, hora de Madrid) de la base de datos y los documentos.
+    # Art. 32.1.b y c RGPD: capacidad de restaurar la disponibilidad y el acceso a los datos.
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      RETENCION_DIAS: ${RETENCION_COPIAS_DIAS:-35}
+      TZ: Europe/Madrid
+    volumes:
+      - documentos:/datos/documentos:ro
+      - ${CARPETA_COPIAS:-./copias}:/copias
+      - ./copias.sh:/copias.sh:ro
+    entrypoint: ["/bin/sh", "/copias.sh"]
+
+volumes:
+  bd:
+  documentos:
+  caddy_datos:
+  caddy_config:
