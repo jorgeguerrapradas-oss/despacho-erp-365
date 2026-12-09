@@ -2,15 +2,37 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, BarChart3, Briefcase, Calculator, CalendarDays, Car, CheckSquare, ChevronDown, FileText, FolderOpen, Landmark, LayoutDashboard, LogOut, Menu,
-  MessageSquare, Receipt, Search, Settings, ShieldCheck, User, Users, UsersRound, X, AlertTriangle } from 'lucide-react';
+  MessageSquare, Receipt, Search, Settings, ShieldCheck, User, Users, UsersRound, X, AlertTriangle, Download, RefreshCw } from 'lucide-react';
 import { api, qs } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useDepartamentos } from '../lib/datos';
 import { fFechaHora } from '../lib/formato';
+import { usePwa } from '../lib/pwa';
 import { Boton, Cargando, Dep, Modal, cx } from './ui';
 
 const ICONOS: Record<string, any> = { LAB: Briefcase, FIS: Calculator, ADM: Landmark, TRA: Car };
 const RUTA_DEP: Record<string, string> = { LAB: '/laboral', FIS: '/fiscal', ADM: '/administrativo', TRA: '/trafico' };
+
+function BotonInstalar() {
+  const { puedeInstalar, instalar } = usePwa();
+  if (!puedeInstalar) return null;
+  return (
+    <button onClick={() => void instalar()} className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-marca-700 hover:bg-marca-50" title="Instalar como aplicación en este equipo">
+      <Download className="size-4" /><span className="hidden sm:inline">Instalar app</span>
+    </button>
+  );
+}
+
+function AvisoActualizacion() {
+  const { hayActualizacion, actualizar } = usePwa();
+  if (!hayActualizacion) return null;
+  return (
+    <div className="flex items-center gap-2 bg-marca-50 px-5 py-2 text-sm text-marca-900">
+      <RefreshCw className="size-4" />Hay una versión nueva de la aplicación.
+      <button onClick={() => void actualizar()} className="font-semibold underline">Actualizar ahora</button>
+    </div>
+  );
+}
 
 function Enlace({ to, icono: I, children, color, onClick }: { to: string; icono: any; children: React.ReactNode; color?: string; onClick?: () => void }) {
   return (
@@ -203,8 +225,9 @@ export function Layout() {
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:px-5">
           <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={() => setMenuMovil(true)} aria-label="Abrir menú"><Menu className="size-5" /></button>
           <BuscadorGlobal />
-          <div className="ml-auto flex items-center gap-1"><Notificaciones /><MenuUsuario /></div>
+          <div className="ml-auto flex items-center gap-1"><BotonInstalar /><Notificaciones /><MenuUsuario /></div>
         </header>
+        <AvisoActualizacion />
         {usuario?.debe_cambiar_password && (
           <div className="flex items-center gap-2 bg-amber-50 px-5 py-2 text-sm text-amber-900"><AlertTriangle className="size-4" />Debe cambiar la contraseña asignada. <Link to="/perfil" className="font-semibold underline">Cambiar ahora</Link></div>
         )}

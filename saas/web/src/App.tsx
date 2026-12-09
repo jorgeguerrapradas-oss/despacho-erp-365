@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ApiError } from './lib/api';
 import { AuthProvider, useAuth } from './lib/auth';
+import { useEnLinea } from './lib/pwa';
 import { Cargando, ProveedorUI, Vacio } from './components/ui';
 import { Layout } from './components/Layout';
 import Login from './pages/Login';
@@ -77,10 +78,21 @@ function Rutas() {
   );
 }
 
+function AvisoSinConexion() {
+  const enLinea = useEnLinea();
+  if (enLinea) return null;
+  return (
+    <div role="status" className="fixed inset-x-0 top-0 z-[100] bg-amber-500 px-4 py-2 text-center text-sm font-medium text-white">
+      Sin conexión a Internet. Los datos no se guardan en este dispositivo; vuelva a intentarlo cuando recupere la conexión.
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={qc}>
       <ProveedorUI>
+        <AvisoSinConexion />
         <BrowserRouter>
           <AuthProvider>
             <Rutas />

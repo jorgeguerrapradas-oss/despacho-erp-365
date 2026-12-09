@@ -2,13 +2,17 @@
   "name": "despacho-saas",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["server", "web"],
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "dev": "npm run dev -w server & npm run dev -w web",
     "build": "npm run build -w server && npm run build -w web",
     "db:migrate": "npm run migrate -w server",
     "db:seed": "npm run seed -w server",
     "test": "npm test -w server",
-    "start": "npm start -w server"
+    "start": "npm start -w server",
+    "db:inicializar": "npm run inicializar -w server"
   }
 }

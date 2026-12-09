@@ -6,3 +6,7 @@ storage-test/
 .env
 !.env.example
 *.tsbuildinfo
+
+# Despliegue
+despliegue/copias/
+despliegue/.env

@@ -80,8 +80,17 @@ export function crearApp() {
   // Frontend compilado (producción)
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
   if (fs.existsSync(web)) {
-    app.use(express.static(web, { index: false, maxAge: '1h' }));
-    app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(web, 'index.html')));
+    app.use(express.static(web, {
+      index: false,
+      setHeaders(res, ruta) {
+        const nombre = path.basename(ruta);
+        if (ruta.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        else if (nombre === 'sw.js' || nombre.endsWith('.html') || nombre.endsWith('.webmanifest')) res.setHeader('Cache-Control', 'no-cache');
+        else res.setHeader('Cache-Control', 'public, max-age=86400');
+        if (nombre === 'sw.js') res.setHeader('Service-Worker-Allowed', '/');
+      },
+    }));
+    app.get(/^(?!\/api).*/, (_req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(web, 'index.html')); });
   }
   app.use(manejadorErrores);
   return app;

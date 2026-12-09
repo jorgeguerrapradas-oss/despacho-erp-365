@@ -1,0 +1,27 @@
+{
+  "name": "Despacho · Gestión integral",
+  "short_name": "Despacho",
+  "description": "Gestión integral del despacho: laboral, fiscal y contable, administrativo y tráfico.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Expedientes", "url": "/expedientes", "icons": [{ "src": "/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Calendario", "url": "/calendario", "icons": [{ "src": "/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Tareas", "url": "/tareas", "icons": [{ "src": "/icono-192.png", "sizes": "192x192" }] }
+  ]
+}

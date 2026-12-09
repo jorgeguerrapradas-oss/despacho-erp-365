@@ -9,7 +9,11 @@ Aplicación web para gestionar clientes, expedientes, documentación, plazos, ta
 
 La arquitectura, el modelo de datos, la navegación y la base legal de cada función están en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
-## Puesta en marcha
+## Usarla como aplicación (producción)
+
+Para dejarla en Internet con HTTPS, instalable como app en ordenadores y móviles (PWA) y con copias diarias, siga **[docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)**. En resumen: `cd despliegue && cp .env.example .env` (completar), `docker compose up -d --build` y una sola vez `docker compose run --rm app node server/dist/inicializar.js` (crea el primer administrador y los catálogos, sin datos de demostración).
+
+## Puesta en marcha (desarrollo)
 
 Requisitos: Node.js 22 o superior y PostgreSQL 14 o superior.
 
